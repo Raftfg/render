@@ -1,0 +1,345 @@
+/* Sidebar */
+
+.sidebar {
+  min-height: calc(100vh - #{$navbar-height});
+  height: 100%;
+  background: var(--clr-main);
+  font-family: "Montserrat";
+  padding: 0;
+  width: $sidebar-width-lg;
+  z-index: 11;
+  // Empêche le scroll horizontal tout en laissant le scroll vertical
+  overflow-x: hidden;
+  transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
+  -webkit-transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
+  -moz-transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
+  -ms-transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
+
+  .nav {
+    overflow: hidden;
+    flex-wrap: nowrap;
+    flex-direction: column;
+    margin-bottom: 60px;
+
+
+    .nav-item {
+      // padding: 0 $sidebar-menu-padding-x;
+      padding: 0;
+      @include transition-duration(0.25s);
+      transition-property: background;
+      -webkit-transition-property: background;
+
+
+      .collapse {
+        z-index: 999;
+      }
+
+      &:hover,
+      &:focus {
+        // background: $sidebar-light-menu-hover-bg;
+        background: var(--clr-main);
+        outline: 0;
+        box-shadow: none;
+        border: none;
+      }
+
+      .nav-link {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        white-space: nowrap;
+        // padding: $sidebar-menu-padding-y 0 $sidebar-menu-padding-y 0;
+        /* Réduction de la marge gauche pour éviter la bande blanche dans tous les sidebars */
+        padding: 0.75rem 1.125rem 0.75rem 0.75rem;
+        color: white;
+        // border-bottom:1px solid #0d6b48;
+        color: white;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        @include transition-duration(0.45s);
+        transition-property: color;
+        -webkit-transition-property: color;
+        cursor: pointer;
+
+
+        i {
+          color: inherit;
+
+          &.menu-icon {
+            font-size: $sidebar-icon-font-size;
+            line-height: 1;
+            margin-left: auto;
+
+            .rtl & {
+              margin-left: 0;
+              margin-right: auto;
+            }
+
+            color: $sidebar-light-menu-icon-color;
+
+            &:before {
+              vertical-align: middle;
+            }
+          }
+
+          &.menu-arrow {
+            font: normal normal normal 18px/1 "Material Design Icons";
+            line-height: 1;
+            font-size: $sidebar-icon-font-size;
+            margin-left: auto;
+
+            .rtl & {
+              margin-left: 0;
+              margin-right: auto;
+            }
+
+            color: white;
+
+            &:before {
+              content: "\f141";
+              font-size: inherit;
+              color: inherit;
+            }
+
+            +.menu-icon {
+              margin-left: .25rem;
+
+              .rtl & {
+                margin-left: 0;
+                margin-right: .25rem;
+              }
+            }
+          }
+        }
+
+
+        .menu-title {
+          color: inherit;
+          display: inline-block;
+          font-size: $sidebar-menu-font-size;
+          line-height: 1;
+          vertical-align: middle;
+          font-size: 15px !important;
+        }
+
+        .badge {
+          margin-right: auto;
+          margin-left: 1rem;
+        }
+
+        &.active {
+          .menu-title {
+
+            color: white;
+            font-family: "Montserrat";
+          }
+
+          i {
+            color: theme-color(primary);
+          }
+        }
+
+        &[aria-expanded="true"] {
+          .menu-arrow {
+            &:before {
+              content: "\f140";
+            }
+          }
+        }
+
+        &:hover,
+        &:focus {
+          background: #011c61;
+          outline: 0;
+          box-shadow: none;
+          color: white !important;
+          border: none;
+        }
+      }
+
+      &.nav-profile {
+        .nav-link {
+          height: auto;
+          line-height: 1;
+          border-top: 0;
+          padding: 1.25rem 0;
+
+          .nav-profile-image {
+            width: 44px;
+            height: 44px;
+
+            img {
+              width: 44px;
+              height: 44px;
+              border-radius: 100%;
+            }
+          }
+
+          .nav-profile-text {
+            margin-left: 1rem;
+
+            .rtl & {
+              margin-left: auto;
+              margin-right: 1rem;
+            }
+          }
+
+          .nav-profile-badge {
+            font-size: 1.125rem;
+            margin-left: auto;
+
+            .rtl & {
+              margin-left: 0;
+              margin-right: auto;
+            }
+          }
+        }
+      }
+
+      &.sidebar-actions {
+        margin-top: 1rem;
+
+        .nav-link {
+          border-top: 0;
+          display: block;
+          height: auto;
+        }
+
+        &:hover {
+          background: initial;
+
+          .nav-link {
+            color: initial;
+          }
+        }
+      }
+    }
+
+    &:not(.sub-menu) {
+      >.nav-item {
+        &:hover {
+          &:not(.nav-category):not(.nav-profile) {
+            >.nav-link {
+              color: white;
+              background: #011c61;
+            }
+          }
+        }
+      }
+
+
+    }
+
+    &.sub-menu {
+
+      margin-bottom: 20px;
+      margin-top: 0;
+      list-style: none;
+      width: 100%;
+
+      .nav-item {
+        padding: 0;
+        padding: 0;
+        display: block;
+        width: 100%;
+
+
+        .nav-link {
+          color: white;
+          // padding: $sidebar-submenu-item-padding;
+          padding: .75rem 1rem .75rem 2rem;
+          position: relative;
+          line-height: 1;
+          height: auto;
+          border-top: 0;
+          font-family: "Montserrat";
+          font-size: 13px;
+
+          &:before {
+            content: "\F054";
+            margin-left: 15px !important;
+
+            font-family: "Material Design Icons";
+            display: block;
+            position: absolute;
+            color: white !important;
+            left: 0px;
+
+            .rtl & {
+              left: auto;
+              right: 0;
+            }
+
+            top:50%;
+            @include transform(translateY(-50%));
+            color: lighten($sidebar-light-submenu-color, 10%);
+            font-size: .75rem;
+          }
+
+          &.active {
+            color: white;
+            background: #011c61;
+          }
+
+          &:hover {
+            color: $sidebar-light-submenu-hover-color;
+          }
+        }
+
+        &:hover {
+          background: transparent;
+        }
+      }
+    }
+  }
+}
+
+
+/* Fix sidebar alignment – ensure all nav items are block-level and don't overflow */
+.sidebar .nav>.nav-item {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+.sidebar .nav>.nav-item>.nav-link,
+.sidebar .nav>.nav-item>span.nav-link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  overflow: hidden;
+}
+
+.sidebar .nav.sub-menu .nav-item .nav-link {
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* Ensure sub-menu collapse container stays within sidebar width without overriding Bootstrap Vue show/hide */
+.sidebar .nav>.nav-item>.collapse,
+.sidebar .nav>.nav-item>.collapsing {
+  overflow: hidden;
+  width: 100%;
+  /* Do NOT force display:block here — let Bootstrap Vue handle show/hide */
+}
+
+/* style for off-canvas menu*/
+
+@media screen and (max-width: 991px) {
+  .sidebar-offcanvas {
+    position: fixed;
+    max-height: calc(100vh - #{$navbar-height});
+    top: $navbar-height;
+    bottom: 0;
+    // Scroll uniquement vertical en mode offcanvas
+    overflow-y: auto;
+    overflow-x: hidden;
+    right: -$sidebar-width-lg;
+    -webkit-transition: all 0.25s ease-out;
+    -o-transition: all 0.25s ease-out;
+    transition: all 0.25s ease-out;
+
+    &.active {
+      right: 0;
+    }
+  }
+}

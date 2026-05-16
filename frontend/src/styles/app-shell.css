@@ -1,0 +1,10 @@
+/* App shell styling for dashboard area */
+.app-shell {
+  background: var(--app-bg);
+  min-height: 100vh;
+}
+
+.app-shell .content-wrapper {
+  padding-top: 80px; /* account for fixed navbar */
+}
+

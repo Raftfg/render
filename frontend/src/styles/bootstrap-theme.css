@@ -1,0 +1,96 @@
+/* Bootstrap 4 theme overrides using tokens.css */
+
+/* Links */
+a {
+  color: var(--clr-main);
+}
+a:hover {
+  color: rgba(var(--clr-main-rgb), 0.85);
+}
+
+/* Buttons */
+.btn {
+  border-radius: 12px;
+}
+.btn:focus,
+.btn.focus {
+  box-shadow: var(--app-focus-ring) !important;
+}
+
+.btn-primary,
+.badge-primary,
+.bg-primary {
+  background-color: var(--clr-main) !important;
+  border-color: var(--clr-main) !important;
+}
+.btn-primary:hover,
+.btn-primary:active,
+.btn-primary.active {
+  background-color: rgba(var(--clr-main-rgb), 0.88) !important;
+  border-color: rgba(var(--clr-main-rgb), 0.88) !important;
+}
+
+.btn-outline-primary {
+  color: var(--clr-main) !important;
+  border-color: var(--clr-main) !important;
+}
+.btn-outline-primary:hover,
+.btn-outline-primary:active,
+.btn-outline-primary.active {
+  color: var(--clr-white) !important;
+  background-color: var(--clr-main) !important;
+  border-color: var(--clr-main) !important;
+}
+
+.text-primary {
+  color: var(--clr-main) !important;
+}
+.border-primary {
+  border-color: var(--clr-main) !important;
+}
+
+/* Cards */
+.card {
+  border-radius: var(--app-radius-md);
+  border-color: var(--app-border-color);
+}
+.card.shadow,
+.card-shadow,
+.shadow {
+  box-shadow: var(--app-shadow-sm);
+}
+
+/* Inputs */
+.form-control:focus,
+.custom-select:focus {
+  border-color: rgba(var(--clr-main-rgb), 0.55) !important;
+  box-shadow: var(--app-focus-ring) !important;
+}
+
+/* Modals/backdrop safety (avoid “blocking overlay” artifacts) */
+
+/* Actions Buttons (Circular) */
+.medkey-action-toggle {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: white !important;
+  border: 1px solid #e0e0e0 !important;
+  color: #555 !important;
+  transition: all 0.2s ease;
+}
+
+.medkey-action-toggle:hover {
+  background-color: #f8f9fa !important;
+  color: var(--clr-main) !important;
+  border-color: var(--clr-main) !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+}
+
+.no-caret::after {
+  display: none !important;
+}
